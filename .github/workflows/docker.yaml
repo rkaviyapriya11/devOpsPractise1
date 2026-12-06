@@ -21,7 +21,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
           
       - name : Build docker image
-        run: docker build -f Dockerfile -t Dockerfile
+        run: docker build -f Dockerfile -t dockerfilee
         
       - name: Tag and push Docker image
         run: 
