@@ -24,7 +24,7 @@ jobs:
         run: docker build -f Dockerfile -t dockerfilee .
         
       - name: Tag and push Docker image
-        run: 
+        run: |
           SHORT_SHA=${GITHUB_SHA::7}
-          docker tag dockerfile ${{ vars.DOCKERHUB_USERNAME }}/nodeapp1:$SHORT_SHA
+          docker tag dockerfilee ${{ vars.DOCKERHUB_USERNAME }}/nodeapp1:$SHORT_SHA
           docker push  ${{ vars.DOCKERHUB_USERNAME }}/nodeapp1:$SHORT_SHA
