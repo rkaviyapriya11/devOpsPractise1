@@ -1,0 +1,43 @@
+name: CI pipeline
+
+on:
+  workflow_dispatch:
+
+jobs:
+   sonarqube:
+    runs-on: wsl-linux
+
+    steps:
+      - name: Code clone
+        uses: actions/checkout@v7
+        
+      - name: Sonarqube Analysis
+        uses: SonarSource/sonarqube-scan-action@v8
+        with:
+          args: >
+            -Dsonar.projectKey=NodeApplication
+   docker:
+    runs-on: wsl-linux
+
+    steps:
+      - name: Code clone
+        uses: actions/checkout@v7
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+          
+      - name : Build docker image
+        run: docker build -f Dockerfile -t dockerfilee .
+        
+      - name: Tag and push Docker image
+        run: |
+          SHORT_SHA=${GITHUB_SHA::7}
+          docker tag dockerfilee ${{ vars.DOCKERHUB_USERNAME }}/nodeapp1:$SHORT_SHA
+          docker push  ${{ vars.DOCKERHUB_USERNAME }}/nodeapp1:$SHORT_SHA
+            -Dsonar.sources=. 
+            -Dsonar.host.url=${{vars.SONAR_HOST_URL}}
+            -Dsonar.token=${{secrets.SONAR_TOKEN}}
+            -Dsonar.qualitygate.wait=true
