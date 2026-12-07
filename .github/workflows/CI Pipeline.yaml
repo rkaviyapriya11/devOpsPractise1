@@ -18,6 +18,7 @@ jobs:
             -Dsonar.projectKey=NodeApplication
    docker:
     runs-on: wsl-linux
+    needs: sonarqube
 
     steps:
       - name: Code clone
