@@ -16,9 +16,12 @@ jobs:
         with:
           args: >
             -Dsonar.projectKey=NodeApplication
+            -Dsonar.sources=. 
+            -Dsonar.host.url=${{vars.SONAR_HOST_URL}}
+            -Dsonar.token=${{secrets.SONAR_TOKEN}}
+            -Dsonar.qualitygate.wait=true
    docker:
     runs-on: wsl-linux
-    needs: sonarqube
 
     steps:
       - name: Code clone
@@ -38,7 +41,5 @@ jobs:
           SHORT_SHA=${GITHUB_SHA::7}
           docker tag dockerfilee ${{ vars.DOCKERHUB_USERNAME }}/nodeapp1:$SHORT_SHA
           docker push  ${{ vars.DOCKERHUB_USERNAME }}/nodeapp1:$SHORT_SHA
-            -Dsonar.sources=. 
-            -Dsonar.host.url=${{vars.SONAR_HOST_URL}}
-            -Dsonar.token=${{secrets.SONAR_TOKEN}}
-            -Dsonar.qualitygate.wait=true
+    
+  
