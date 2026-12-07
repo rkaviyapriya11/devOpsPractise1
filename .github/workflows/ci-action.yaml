@@ -1,0 +1,48 @@
+name: CI ACTION PIPLINE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+   sonarqube:
+    runs-on: wsl-linux
+    if: github.event_name == 'pull_request'
+
+    steps:
+      - name: Code clone
+        uses: actions/checkout@v7
+        
+      - name: Sonarqube Analysis
+        uses: SonarSource/sonarqube-scan-action@v8
+        with:
+          args: >
+            -Dsonar.projectKey=NodeApplication
+            -Dsonar.sources=. 
+            -Dsonar.host.url=${{vars.SONAR_HOST_URL}}
+            -Dsonar.token=${{secrets.SONAR_TOKEN}}
+            -Dsonar.qualitygate.wait=true
+   docker:
+    runs-on: wsl-linux
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    environment: prod
+
+    steps:
+      - name: Code clone
+        uses: actions/checkout@v7
+
+      - name: Login build and push to Docker Hub
+        uses: rkaviyapriya11/devOpsPractise1/.github/workflows/actions/docker-build-push@main
+        with:
+           username: ${{ vars.DOCKERHUB_USERNAME }}
+           password: ${{ secrets.DOCKERHUB_PASSWORD }}
+           dockerfile-name: Dockerfile
+           dockerhub-repo: nodeapp1
+        
+    
+  
