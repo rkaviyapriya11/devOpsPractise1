@@ -27,12 +27,12 @@ runs:
 
      - name : Build docker image
        shell: bash
-       run: docker build -f ${{inputs.dockerfile}} -t dockerfile .
+       run: docker build -f ${{inputs.dockerfile-name}} -t dockerfile .
 
      - name: Tag and push Docker image
        shell: bash
        run: |
           SHORT_SHA=${GITHUB_SHA::7}
-          docker tag dockerfilee ${{ inputs.username }}/${{inputs.dockerhub-repo}}:$SHORT_SHA
+          docker tag dockerfile ${{ inputs.username }}/${{inputs.dockerhub-repo}}:$SHORT_SHA
           docker push  ${{ inputs.username }}/${{inputs.dockerhub-repo}}:$SHORT_SHA
     
