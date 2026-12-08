@@ -1,4 +1,4 @@
-name: CI ACTION PIPLINE
+name: CI Action new pipeline
 
 on:
   workflow_dispatch:
@@ -36,14 +36,12 @@ jobs:
       - name: Code clone
         uses: actions/checkout@v7
 
-      - name: Login build and push to Docker Hub
-        uses:  rkaviyapriya11/devOpsPractise1/.github/workflows/docker-build-push.yaml@main
-        
+      - name: Login build and push to dockerhub
+        uses: rkaviyapriya11/devOpsPractise1//.github/workflows/actions/docker-build-push@main
         with:
-           username: ${{ vars.DOCKERHUB_USERNAME }}
-           password: ${{ secrets.DOCKERHUB_PASSWORD }}
-           dockerfile-name: Dockerfile
-           dockerhub-repo: nodeapp1
-        
-    
-  
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+          dockerfile-name: Dockerfile
+          dockerhub-repo: nodeapp1
+          
+       
