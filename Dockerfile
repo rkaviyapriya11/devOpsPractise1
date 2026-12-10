@@ -4,4 +4,4 @@ COPY . .
 RUN npm install
 EXPOSE 8080
 ENTRYPOINT ["node"]
-CMD ["server.js", "development.js"]
+CMD ["node", "app.js", "development"]
